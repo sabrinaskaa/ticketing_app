@@ -48,8 +48,8 @@ Route::middleware('auth')->group(function () {
         })->name('history.index');
     });
 
-    Route::prefix('admin')->group(function () {
-        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/', [DashboardController::class, 'index'])->name('index');
     });
 });
 
