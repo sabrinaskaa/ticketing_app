@@ -9,8 +9,17 @@ class Order extends Model
 {
     use HasFactory;
 
-    protected $casts = ['total_harga' => 'decimal:2', 'order_date' => 'datetime'];
-    protected $fillable = ['user_id', 'event_id', 'order_date', 'total_harga'];
+    protected $casts = [
+        'total_harga' => 'decimal:2',
+        'order_date' => 'datetime',
+    ];
+
+    protected $fillable = [
+        'user_id',
+        'event_id',
+        'order_date',
+        'total_harga',
+    ];
 
     public function user()
     {
@@ -19,7 +28,8 @@ class Order extends Model
 
     public function tikets()
     {
-        return $this->belongsToMany(Tiket::class, 'detail_orders')->withPivot('jumlah', 'subtotal_harga');
+        return $this->belongsToMany(Tiket::class, 'detail_orders')
+            ->withPivot('jumlah', 'subtotal_harga');
     }
 
     public function event()

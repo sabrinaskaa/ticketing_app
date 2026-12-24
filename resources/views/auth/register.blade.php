@@ -1,25 +1,52 @@
-<x-layouts.guest title="Register | WBK Ticketing">
-    <div class="ticketing-auth-wrap grid place-items-center px-4 py-10">
-        <div class="card bg-base-100 ticketing-auth-card w-full max-w-md">
-            <div class="card-body gap-4 ticketing-auth-body">
-                <div class="text-center mb-3">
-                    <img src="{{ asset('images/logo-bengkot.png') }}" alt="Logo Bengkot" class="ticketing-auth-logo mx-auto mb-3 rounded-2xl">
-                    <h1 class="ticketing-auth-title">WBK Ticketing</h1>
-                    <p class="text-sm font-semibold text-slate-700 mt-2">Daftar akun</p>
-                    <p class="text-sm text-slate-500 mt-1">Akun baru otomatis berperan sebagai pembeli.</p>
-                </div>
-                @if ($errors->any()) <div class="alert alert-error text-sm"><ul class="list-disc pl-4">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div> @endif
-                <form method="POST" action="{{ route('register') }}" class="space-y-3">
-                    @csrf
-                    <label class="block"><span class="label-text block mb-2">Nama lengkap</span><input name="name" value="{{ old('name') }}" required autofocus autocomplete="name" class="input input-bordered w-full" placeholder="Nama lengkap"></label>
-                    <label class="block"><span class="label-text block mb-2">Email</span><input name="email" value="{{ old('email') }}" type="email" required autocomplete="username" class="input input-bordered w-full" placeholder="email@example.com"></label>
-                    <label class="block"><span class="label-text block mb-2">No. HP (opsional)</span><input name="no_hp" value="{{ old('no_hp') }}" class="input input-bordered w-full" placeholder="0812..."></label>
-                    <label class="block"><span class="label-text block mb-2">Password</span><input name="password" type="password" required autocomplete="new-password" class="input input-bordered w-full"></label>
-                    <label class="block"><span class="label-text block mb-2">Konfirmasi password</span><input name="password_confirmation" type="password" required autocomplete="new-password" class="input input-bordered w-full"></label>
-                    <button type="submit" class="btn btn-primary ticketing-gradient-btn w-full">Register</button>
-                </form>
-                <p class="text-sm text-center">Sudah punya akun? <a href="{{ route('login') }}" class="link link-primary font-bold no-underline">Login</a></p>
-            </div>
+<x-guest-layout>
+    <form method="POST" action="{{ route('register') }}">
+        @csrf
+
+        <!-- Name -->
+        <div>
+            <x-input-label for="name" :value="__('Name')" />
+            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
+            <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
-    </div>
-</x-layouts.guest>
+
+        <!-- Email Address -->
+        <div class="mt-4">
+            <x-input-label for="email" :value="__('Email')" />
+            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
+            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        </div>
+
+        <!-- Password -->
+        <div class="mt-4">
+            <x-input-label for="password" :value="__('Password')" />
+
+            <x-text-input id="password" class="block mt-1 w-full"
+                            type="password"
+                            name="password"
+                            required autocomplete="new-password" />
+
+            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mt-4">
+            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+
+            <x-text-input id="password_confirmation" class="block mt-1 w-full"
+                            type="password"
+                            name="password_confirmation" required autocomplete="new-password" />
+
+            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+        </div>
+
+        <div class="flex items-center justify-end mt-4">
+            <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('login') }}">
+                {{ __('Already registered?') }}
+            </a>
+
+            <x-primary-button class="ms-4">
+                {{ __('Register') }}
+            </x-primary-button>
+        </div>
+    </form>
+</x-guest-layout>

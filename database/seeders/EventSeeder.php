@@ -38,6 +38,7 @@ class EventSeeder extends Seeder
                 'gambar' => 'events/festival_makanan.jpg',
             ],
         ];
+
         foreach ($events as $event) {
             Event::create($event);
         }

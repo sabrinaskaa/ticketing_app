@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
 use App\Models\Event;
 use App\Models\Kategori;
 use App\Models\Order;
@@ -7,18 +8,21 @@ use App\Models\Tiket;
 use App\Http\Controllers\Admin\DashboardController;
 use Illuminate\Support\Facades\Route;
 
-// Module 1-5: seed data display and admin layout. CRUD and orders are subsequent modules.
 Route::get('/', function () {
     return view('welcome', ['events' => Event::with('kategori', 'tikets')->orderBy('tanggal_waktu')->get()]);
 })->name('home');
 
-Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', function () {
-        return auth()->user()->role === 'admin'
-            ? redirect()->route('admin.dashboard')
-            : redirect()->route('user.dashboard');
-    })->name('dashboard');
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+Route::middleware('auth')->group(function () {
     Route::get('/user/dashboard', function () {
         return view('user.dashboard', ['events' => Event::with('kategori', 'tikets')->orderBy('tanggal_waktu')->get()]);
     })->name('user.dashboard');

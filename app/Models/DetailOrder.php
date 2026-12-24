@@ -9,8 +9,12 @@ class DetailOrder extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['order_id', 'tiket_id', 'jumlah', 'subtotal_harga'];
-    protected $casts = ['subtotal_harga' => 'decimal:2'];
+    protected $fillable = [
+        'order_id',
+        'tiket_id',
+        'jumlah',
+        'subtotal_harga',
+    ];
 
     public function order()
     {
